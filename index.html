@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Meeting Prop - Big Version</title>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            perspective: 1200px;
+        }
+
+        /* Container makin besar (dari 320px ke 500px) */
+        .base-container {
+            position: relative;
+            width: 500px; 
+            height: 500px;
+            background: #f1c40f;
+            background-image: repeating-linear-gradient(
+                45deg,
+                #f1c40f,
+                #f1c40f 30px,
+                #222 30px,
+                #222 60px
+            );
+            border: 12px solid #3d2b1f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 25px 0 #1a1a1a;
+        }
+
+        /* Area piringan dalam makin luas */
+        .inner-plate {
+            width: 320px;
+            height: 320px;
+            background: #cbdadb;
+            border: 10px solid #3d2b1f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.2);
+        }
+
+        /* Tombol Merah Jumbo */
+        #emergency-btn {
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle at 30% 30%, #ff5e4d, #8b0000);
+            border: 12px solid #3d2b1f;
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 18px 0 #5e1111;
+            transition: all 0.05s ease;
+            outline: none;
+        }
+
+        #emergency-btn:active {
+            transform: translateY(12px);
+            box-shadow: 0 6px 0 #5e1111;
+        }
+
+        /* Kaca Penutup makin tinggi */
+        .glass-cover {
+            position: absolute;
+            top: -180px; 
+            width: 350px;
+            height: 250px;
+            background: rgba(173, 216, 230, 0.35);
+            border: 15px solid #2c3e50;
+            border-bottom: none;
+            z-index: 1;
+            pointer-events: none;
+            background-image: linear-gradient(
+                135deg, 
+                rgba(255,255,255,0.5) 0%, 
+                rgba(255,255,255,0) 60%
+            );
+            border-radius: 10px 10px 0 0;
+        }
+
+        .label {
+            position: absolute;
+            bottom: 20px;
+            font-family: 'Arial Black', Gadget, sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: whitesmoke;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="base-container">
+        <div class="glass-cover"></div>
+        
+        <div class="inner-plate">
+            <button id="emergency-btn"></button>
+        </div>
+        <div class="label">Emergency Button</div>
+    </div>
+
+    <audio id="sfx" src="https://www.myinstants.com/media/sounds/among-us-emergency-meeting.mp3"></audio>
+
+    <script>
+        const btn = document.getElementById('emergency-btn');
+        const sfx = document.getElementById('sfx');
+
+        btn.addEventListener('click', () => {
+            sfx.currentTime = 0;
+            sfx.play();
+            
+            // Efek shake biar makin dramatis
+            const container = document.querySelector('.base-container');
+            container.style.transform = 'translateY(10px)';
+            setTimeout(() => container.style.transform = 'translateY(0)', 50);
+        });
+    </script>
+</body>
+</html>
